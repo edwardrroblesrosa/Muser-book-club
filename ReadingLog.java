@@ -11,4 +11,5 @@ public class ReadingLog<E>{
     public void addToLog(E book){
         log.add(book);
     }
+    
 }

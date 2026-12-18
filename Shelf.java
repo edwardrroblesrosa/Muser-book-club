@@ -9,8 +9,12 @@ public class Shelf<E>{
         this.shelf = new LinkedList<>(); 
     } 
 
-    public void addBook(E item){
-        shelf.add(item);
+    public void addBook(E book){
+        shelf.add(book);
+    }
+
+    public void removeBook(E book){
+        shelf.remove(book);
     }
    
     public void printShelf(){
@@ -22,6 +26,14 @@ public class Shelf<E>{
         
     }
 
+    public boolean checkBook(E book){
+        if(shelf.contains(book)){
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
 }
 
 

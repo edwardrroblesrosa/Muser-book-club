@@ -1,6 +1,27 @@
-public class Reader{
-    public String name; 
-    public Shelf shelf; 
-    public ReadingLog log; 
+public class Reader<E>{
+    protected String name; 
+    protected Shelf shelf; 
+    protected ReadingLog log; 
+
+    public Reader(String name){
+        this.name = name; 
+        shelf = new Shelf();
+        log = new ReadingLog();  
+    }
+
+    public void addBook(E book){
+        shelf.addBook(book);
+    }
+
+    public void finishedReading(E book){
+        if (shelf.checkBook(book) == true){
+            shelf.removeBook(book);
+            log.addToLog(book);
+        }
+        else{
+            System.out.print("Book is not in your shelf!");
+        }
+    }
     
+
 }
