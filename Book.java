@@ -11,4 +11,8 @@ public class Book{
         this.genre = g; 
         this.ISBN = i;
     }
+    @Override 
+    public String toString(){
+        return title + " " + author + " " + genre + " " + " " + ISBN;
+    }
 }

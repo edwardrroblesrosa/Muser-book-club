@@ -5,8 +5,8 @@ public class Reader<E>{
 
     public Reader(String name){
         this.name = name; 
-        this.shelf = new Shelf();
-        this.log = new ReadingLog();  
+        this.shelf = new Shelf<>();
+        this.log = new ReadingLog<>();  
     }
 
     public void addBook(E book){
