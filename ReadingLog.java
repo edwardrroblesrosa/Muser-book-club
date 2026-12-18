@@ -2,8 +2,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ReadingLog<E>{
-    protected List<E> log;
-    protected Book book; 
+    protected List<E> log; 
 
     public ReadingLog(){
         log = new ArrayList<>(); 

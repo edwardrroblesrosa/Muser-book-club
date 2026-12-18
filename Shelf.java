@@ -4,7 +4,6 @@ import java.util.Queue;
 
 public class Shelf<E>{
     protected final Queue<E> shelf; 
-    protected Book book; 
 
     public Shelf(){
         this.shelf = new LinkedList<>(); 
