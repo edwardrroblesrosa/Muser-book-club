@@ -19,12 +19,8 @@ public class Shelf<E>{
             System.out.println(itr.next());
       
         }
-
-
-        
         
     }
-
 
 }
 
