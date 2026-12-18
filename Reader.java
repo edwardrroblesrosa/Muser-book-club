@@ -1,7 +1,7 @@
 public class Reader<E>{
     protected String name; 
-    protected Shelf shelf; 
-    protected ReadingLog log; 
+    protected Shelf<E> shelf; 
+    protected ReadingLog<E> log; 
 
     public Reader(String name){
         this.name = name; 
