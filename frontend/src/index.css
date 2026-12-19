@@ -1,0 +1,17 @@
+:root {
+    color-scheme: light;
+
+    --almond-cream: #EDE0D4;
+    --desert-sand: #E6CCB2;
+    --tan: #DDB892;
+    --faded-copper: #B08968;
+    --coffee-bean: #7F5539;
+    --toffee-brown: #9C6644;
+}
+
+body {
+    margin: 0;
+    background-color: var(--almond-cream);
+    color: var(--coffee-bean);
+    font-family: Arial, sans-serif;
+}

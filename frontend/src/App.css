@@ -1,0 +1,102 @@
+.app {
+  background-color: var(--almond-cream);
+
+}
+
+h1 {
+  color: var(--coffee-bean);
+  font-family: Georgia, serif;
+}
+
+h2 {
+  color: var(-toffee-brown);
+
+}
+
+p {
+  color: var(--cofee-bean);
+}
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: var(--desert-sand);
+}
+
+.navbar a {
+    color: var(--coffee-bean);
+    text-decoration: none;
+}
+
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.bookshelf {
+    padding: 20px 40px;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+
+.book-card {
+    background-color: var(--desert-sand);
+    border: 1px solid var(--tan);
+    border-radius: 16px;
+    padding: 28px;
+
+    box-shadow: 0 4px 16px rgba(127, 85, 57, 0.12);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeIn 0.6s ease-out backwards;
+}
+
+book-card h3 {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    color: var(--coffee-bean);
+    margin: 0 0 12px;
+}
+book-card p {
+    font-size: 14px;
+    color: var(--coffee-bean);
+    margin: 0;
+}
+.book-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(127, 85, 57, 0.20);
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.book-card:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.book-card:nth-child(3) {
+    animation-delay: 0.30s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .book-card {
+        animation: none;
+        transition: none;
+    }
+}
+.app {
+    min-height: 100vh;
+    background-color: var(--almond-cream);
+}
