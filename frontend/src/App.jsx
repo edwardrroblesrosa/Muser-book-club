@@ -27,7 +27,7 @@ function App() {
         <div className="app">
 
             <header className="navbar">
-                <h1>musr.</h1>
+                <h1>biblio.</h1>
 
                 <nav>
                     <NavLink to="/">My Bookshelf</NavLink>

@@ -18,7 +18,7 @@ function Bookshelf({ books, onAddBook }) {
     return (
         <>
             <section className="hero">
-                <h1>Welcome to Musr</h1>
+                <h1>Welcome to biblio</h1>
                 <p>Fighting Illiteracy One Book At a Time.</p>
             </section>
 
@@ -52,6 +52,7 @@ function Bookshelf({ books, onAddBook }) {
                             key={book.id}
                             title={book.title}
                             author={book.author}
+                            genre={book.genre}
                         />
                     ))}
                 </div>

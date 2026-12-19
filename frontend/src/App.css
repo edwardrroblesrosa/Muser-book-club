@@ -58,7 +58,7 @@ p {
 }
 
 .hero h1 {
-    font-size: 48px;
+    font-size: 65px;
     font-weight: 400;
     margin: 0 0 16px;
 }
@@ -259,7 +259,10 @@ p {
     }
 
     .hero h1 {
-        font-size: 36px;
+      font-size: 1000px;
+      font-weight: 400;
+       margin: 0 0 16px;
+        
     }
 
     .bookshelf,
@@ -346,4 +349,22 @@ p {
 
 .add-book-form button:hover {
     background-color: var(--toffee-brown);
+}
+.book-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.book-genre {
+    align-self: flex-start;
+
+    background-color: var(--almond-cream);
+    color: var(--coffee-bean);
+
+    padding: 6px 12px;
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 500;
 }
