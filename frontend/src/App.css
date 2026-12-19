@@ -1,19 +1,205 @@
+/* Application */
+
+.app {
+    min-height: 100vh;
+    background-color: var(--almond-cream);
+}
+
+h1, h2, h3 {
+    font-family: Georgia, serif;
+    color: var(--coffee-bean);
+}
+
+p {
+    color: var(--coffee-bean);
+}
+
+/* Navigation */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 40px;
+    background-color: var(--desert-sand);
+}
+
+.navbar h1 {
+    margin: 0;
+    font-size: 36px;
+}
+
 .navbar nav {
     display: flex;
+    align-items: center;
     gap: 24px;
 }
 
-.navbar a.active {
-    border-bottom: 2px solid var(--toffee-brown);
-    padding-bottom: 6px;
+.navbar a {
+    color: var(--coffee-bean);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s ease, border-color 0.3s ease;
 }
+
+.navbar a:hover,
+.navbar a.active {
+    color: var(--toffee-brown);
+    border-bottom-color: var(--toffee-brown);
+}
+
+/* Hero */
+
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: 400;
+    margin: 0 0 16px;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+/* Bookshelf */
+
+.bookshelf {
+    padding: 20px 40px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.book-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 24px;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+
+    padding: 20px 20px 35px;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--faded-copper) transparent;
+}
+
+/* Book cards */
+
+.book-card {
+    flex: 0 0 280px;
+    width: 280px;
+    min-width: 280px;
+    max-width: 280px;
+    height: 180px;
+    min-height: 180px;
+    max-height: 180px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    background-color: var(--desert-sand);
+    border: 1px solid var(--tan);
+    border-radius: 16px;
+    padding: 28px;
+
+    box-shadow:
+        0 4px 8px rgba(127, 85, 57, 0.15),
+        0 10px 20px rgba(127, 85, 57, 0.18);
+
+    scroll-snap-align: start;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeIn 0.6s ease-out backwards;
+}
+
+.book-card h3 {
+    font-size: 24px;
+    margin: 0;
+}
+
+.book-card p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.book-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 8px 12px rgba(127, 85, 57, 0.18),
+        0 16px 24px rgba(127, 85, 57, 0.25);
+}
+
+/* Carousel arrows */
+
+.carousel-controls {
+    display: flex;
+    gap: 12px;
+}
+
+.carousel-controls button {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    border: 1px solid var(--faded-copper);
+
+    background-color: var(--desert-sand);
+    color: var(--coffee-bean);
+
+    font-size: 22px;
+    cursor: pointer;
+
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.carousel-controls button:hover {
+    background-color: var(--coffee-bean);
+    color: var(--almond-cream);
+    transform: scale(1.08);
+}
+
+.carousel-controls button:focus-visible {
+    outline: 2px solid var(--coffee-bean);
+    outline-offset: 3px;
+}
+
+/* Reading Log */
 
 .reading-log {
     padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 .reading-log h1 {
     font-size: 40px;
+    font-weight: 400;
+    margin-bottom: 12px;
 }
 
 .reading-log-grid {
@@ -21,4 +207,143 @@
     flex-wrap: wrap;
     gap: 24px;
     padding: 20px 0;
+}
+
+/* Animations */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.book-card:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.book-card:nth-child(3) {
+    animation-delay: 0.30s;
+}
+
+.book-card:nth-child(4) {
+    animation-delay: 0.45s;
+}
+
+.book-card:nth-child(5) {
+    animation-delay: 0.60s;
+}
+
+.book-card:nth-child(6) {
+    animation-delay: 0.75s;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 16px 20px;
+    }
+
+    .navbar nav {
+        gap: 12px;
+    }
+
+    .hero {
+        padding: 50px 20px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .bookshelf,
+    .reading-log {
+        padding: 20px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .book-grid {
+        scroll-behavior: auto;
+    }
+
+    .book-card,
+    .carousel-controls button {
+        animation: none;
+        transition: none;
+    }
+
+    .book-card:hover,
+    .carousel-controls button:hover {
+        transform: none;
+    }
+}
+.add-book-section {
+    padding: 20px 40px;
+}
+
+.add-book-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+
+    padding: 28px;
+    background-color: var(--desert-sand);
+    border-radius: 16px;
+    border: 1px solid var(--tan);
+}
+
+.add-book-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    color: var(--coffee-bean);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.add-book-form input {
+    padding: 12px;
+    border: 1px solid var(--faded-copper);
+    border-radius: 8px;
+
+    background-color: var(--almond-cream);
+    color: var(--coffee-bean);
+    font-size: 16px;
+
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.add-book-form input:focus {
+    outline: 2px solid var(--toffee-brown);
+}
+
+.add-book-form button {
+    grid-column: 1 / -1;
+    justify-self: start;
+
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+
+    background-color: var(--coffee-bean);
+    color: var(--almond-cream);
+
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.add-book-form button:hover {
+    background-color: var(--toffee-brown);
 }

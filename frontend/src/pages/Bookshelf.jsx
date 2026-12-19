@@ -1,26 +1,19 @@
 import { useRef } from 'react';
-import BookCard from '../components/BookCard.jsx';
 
-function Bookshelf() {
+import BookCard from '../components/BookCard.jsx';
+import AddBookForm from '../components/AddBookForm.jsx';
+
+function Bookshelf({ books, onAddBook }) {
 
     const carouselRef = useRef(null);
 
-    const scrollBooks = (direction) => {
+    function scrollBooks(direction) {
         const carousel = carouselRef.current;
 
         carousel.scrollBy({
             left: direction * carousel.clientWidth
         });
-    };
-
-    const books = [
-        { id: 1, title: "Animal Farm", author: "George Orwell" },
-        { id: 2, title: "Project Hail Mary", author: "Andy Weir" },
-        { id: 3, title: "Heated Rivalry", author: "Rachel Reid" },
-        { id: 4, title: "1984", author: "George Orwell" },
-        { id: 5, title: "The Alchemist", author: "Paulo Coelho" },
-        { id: 6, title: "Dune", author: "Frank Herbert" }
-    ];
+    }
 
     return (
         <>
@@ -29,18 +22,25 @@ function Bookshelf() {
                 <p>Fighting Illiteracy One Book At a Time.</p>
             </section>
 
+            <AddBookForm onAddBook={onAddBook} />
+
             <section className="bookshelf">
+
                 <div className="section-heading">
                     <h2>My Bookshelf</h2>
 
                     <div className="carousel-controls">
-                        <button onClick={() => scrollBooks(-1)}
-                            aria-label="Previous books">
+                        <button
+                            aria-label="Previous books"
+                            onClick={() => scrollBooks(-1)}
+                        >
                             &larr;
                         </button>
 
-                        <button onClick={() => scrollBooks(1)}
-                            aria-label="Next books">
+                        <button
+                            aria-label="Next books"
+                            onClick={() => scrollBooks(1)}
+                        >
                             &rarr;
                         </button>
                     </div>
@@ -55,6 +55,7 @@ function Bookshelf() {
                         />
                     ))}
                 </div>
+
             </section>
         </>
     );
